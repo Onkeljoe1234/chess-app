@@ -30,12 +30,19 @@ ENV CCT_ENGINE_PATH=/opt/cct
 ENV NANO_THREADS=6
 # finished games are archived here as PGN — mount a volume (deploy.sh does)
 # or the archive dies with the container
+# The app runs as the unprivileged user app (uid 10001), which must be able to
+# write here; a bind-mounted host directory needs the same owner (deploy.sh)
 ENV GAMES_DIR=/data/games
+RUN useradd --system --uid 10001 --create-home --shell /usr/sbin/nologin app \
+    && mkdir -p /data/games && chown app /data/games
 VOLUME ["/data/games"]
 
 COPY app.py .
 COPY templates/ templates/
 COPY static/ static/
+
+# code and engine stay owned by root and are read-only for the app
+USER app
 
 EXPOSE 8000
 # 1 worker, threads for concurrent games: the predictors (per-game engine

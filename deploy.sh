@@ -68,6 +68,8 @@ docker rm $CONTAINER_NAME 2>/dev/null || true
 # the game archive lives on the HOST (survives redeploys); /games.pgn
 # bundles whatever is in there
 mkdir -p $REMOTE_DIR/games
+# the container runs as uid 10001 (see Dockerfile) and must be able to write here
+chown -R 10001 $REMOTE_DIR/games
 docker run -d \
   --name $CONTAINER_NAME \
   --restart unless-stopped \

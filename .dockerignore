@@ -1,0 +1,10 @@
+# Allowlist: only what the Dockerfile copies reaches the build, everything
+# else (.env, the games/ archive, ...) stays out.
+*
+!requirements.txt
+!app.py
+!templates/
+!static/
+!engine-repo/
+**/__pycache__
+**/.env*

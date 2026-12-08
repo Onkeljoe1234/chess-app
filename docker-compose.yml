@@ -9,5 +9,5 @@ services:
       - APP_PASSWORD=${APP_PASSWORD:?set APP_PASSWORD in .env or environment}
       - NANO_THREADS=${NANO_THREADS:-6}
     volumes:
-      - ./games:/data/games          # PGN archive survives redeploys
+      - ./games:/data/games          # PGN archive survives redeploys; must be writable by uid 10001
     restart: unless-stopped
