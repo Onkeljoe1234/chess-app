@@ -56,7 +56,8 @@ if [ ! -f .env ]; then
 fi
 
 # Build FIRST — a failed build must not take the running app down.
-docker build -t $IMAGE_NAME .
+# --pull: pick up security updates of the base image; abort if the build fails
+docker build --pull -t $IMAGE_NAME . || exit 1
 
 docker stop $CONTAINER_NAME 2>/dev/null || true
 docker rm $CONTAINER_NAME 2>/dev/null || true
